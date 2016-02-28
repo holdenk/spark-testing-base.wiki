@@ -4,25 +4,23 @@
 ```
 class SampleStreamingTest extends StreamingSuiteBase {
 
-  // This is the sample operation we are testing
-  def tokenize(f: DStream[String]): DStream[String] = {
-    f.flatMap(_.split(" "))
-  }
-
   test("really simple transformation") {
     val input = List(List("hi"), List("hi holden"), List("bye"))
     val expected = List(List("hi"), List("hi", "holden"), List("bye"))
     testOperation[String, String](input, tokenize _, expected, ordered = false)
   }
+
+  // This is the sample operation we are testing
+  def tokenize(f: DStream[String]): DStream[String] = {
+    f.flatMap(_.split(" "))
+  }
+
 }
 ```
 
 **Example(Binary Operation):**
 ```
 class SampleStreamingTest extends StreamingSuiteBase {
-  def subtract(d1: DStream[String], d2: DStream[String]): DStream[String] = {
-    d1.transformWith(d2, SampleStreamingTest.subtractRDDs _)
-  }
 
   test("simple two stream streaming test") {
     val input = List(List("hi", "pandas"), List("hi holden"), List("bye"))
@@ -30,6 +28,11 @@ class SampleStreamingTest extends StreamingSuiteBase {
     val expected = List(List("pandas"), List("hi holden"), List("bye"))
     testOperation[String, String, String](input, input2, subtract _, expected, ordered = false)
   }
+
+  def subtract(d1: DStream[String], d2: DStream[String]): DStream[String] = {
+    d1.transformWith(d2, SampleStreamingTest.subtractRDDs _)
+  }
+
 }
 
 object SampleStreamingTest {
