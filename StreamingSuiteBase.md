@@ -42,6 +42,8 @@ object SampleStreamingTest {
 
 ```
 
+You can also compare the output and expected output with custom equality method, using implicit custom equality object.
+
 **Example(Custom Equality):**
 ```
 class SampleStreamingTest extends StreamingSuiteBase {
