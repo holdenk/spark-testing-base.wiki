@@ -48,3 +48,22 @@ class RDDsCheck extends FunSuite with SharedSparkContext with Checkers {
 
 case class Person(name: String, age: Int)
 ```
+
+You can specify the size of the RDDs using implicit `PropertyCheckConfig`.
+
+**Example:**
+
+```
+class RDDsCheck extends FunSuite with SharedSparkContext with Checkers {
+
+  test("generate rdd of specific size") {
+    implicit val generatorDrivenConfig =
+      PropertyCheckConfig(minSize = 10, maxSize = 20)
+    val prop = forAll(RDDGenerator.genRDD[String](sc)(Arbitrary.arbitrary[String])){
+      rdd => rdd.count() <= 20
+    }
+
+    check(prop)
+  }
+}
+```
