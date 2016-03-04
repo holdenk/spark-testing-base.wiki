@@ -3,7 +3,7 @@
 The simulation times out after 10 seconds. If you want to increase that duration you should override `maxWaitTimeMillis` value. See examples below.
 
 **Example(Unary operation):**
-```
+```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
 
   test("really simple transformation") {
@@ -21,7 +21,7 @@ class SampleStreamingTest extends StreamingSuiteBase {
 ```
 
 **Example(Binary Operation):**
-```
+```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
 
   test("simple two stream streaming test") {
@@ -47,7 +47,7 @@ object SampleStreamingTest {
 You can also compare the output and expected output with custom equality method, using implicit custom equality object.
 
 **Example(Custom Equality):**
-```
+```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
   test("custom equality object (Integer)") {
     val input = List(List(-1), List(-2, 3, -4), List(5, -6))
@@ -71,7 +71,7 @@ class SampleStreamingTest extends StreamingSuiteBase {
 ```
 
 **Example(Window Operation):**
-```
+```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
 
   test("CountByWindow with windowDuration 3s and slideDuration=2s") {
@@ -93,7 +93,7 @@ class SampleStreamingTest extends StreamingSuiteBase {
 ```
 
 **Example(Longer timeout duration):**
-```
+```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
   override def maxWaitTimeMillis: Int = 20000
 
