@@ -1,7 +1,7 @@
 `StreamingActionBase` contains Methods for testing Spark actions. Because actions don't return a DStream, you will need to verify the results of your test against mocks.
 
 **Example:**
-```
+```Scala
 class SampleStreamingActionTest extends StreamingActionBase {
 
   test("a simple action") {
