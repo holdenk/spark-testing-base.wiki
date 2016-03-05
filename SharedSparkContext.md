@@ -4,7 +4,7 @@ Instead of initializing `SparkContext` before every test case or per class you c
 
 **Example:**
 
-```
+```Scala
 class SampleTest extends FunSuite with SharedSparkContext {
   test("test initializing spark context") {
     val list = List(1, 2, 3, 4)
