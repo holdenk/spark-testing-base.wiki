@@ -10,7 +10,7 @@ Compares if two DataFrames are equal, checks the schema and then if that matches
 
 **Example:**
 
-```
+```Scala
 class test extends DataFrameSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
@@ -33,7 +33,7 @@ Compares if two DataFrames are equal, checks that the schemas are the same. When
 
 **Example:**
 
-```
+```Scala
 class test extends DataFrameSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
