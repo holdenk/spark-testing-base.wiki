@@ -11,7 +11,7 @@ just create a generator for your required RDD type or use generators that is sup
 
 **Example: (Use supported generator)**
 
-```
+```Scala
 class RDDsCheck extends FunSuite with with SharedSparkContext with Checkers {
   test("map should not change number of elements") {
     val property =
@@ -26,7 +26,7 @@ class RDDsCheck extends FunSuite with with SharedSparkContext with Checkers {
 
 **Example: (Custom Generator)**
 
-```
+```Scala
 class RDDsCheck extends FunSuite with SharedSparkContext with Checkers {
   test("custom generator") {
 
@@ -53,7 +53,7 @@ You can specify the size of the RDDs using implicit `PropertyCheckConfig`.
 
 **Example:**
 
-```
+```Scala
 class RDDsCheck extends FunSuite with SharedSparkContext with Checkers {
 
   test("generate rdd of specific size") {
