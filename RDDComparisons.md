@@ -10,7 +10,7 @@ Compare two RDDs where we do not require the order to be equal. If they are equa
 
 **Examples:**
 
-```
+```Scala
 val expectedRDD = ...
 val resultRDD = ...
 
