@@ -10,7 +10,7 @@ Check if two Datasets are equals, Datasets should have the same type. This metho
 
 **Example:**
 
-```
+```Scala
 class test extends DatasetSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
@@ -33,7 +33,7 @@ Compares if two Datasets are equal, Datasets should have the same type. `tol` is
 
 **Example:**
 
-```
+```Scala
 class test extends DatasetSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
