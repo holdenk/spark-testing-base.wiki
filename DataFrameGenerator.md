@@ -8,7 +8,7 @@ To Generate DataFrames, use the following method:
 Just provide the schema you want and all DataFrames will be generated with this schema.
 
 **Example:**
-```
+```Scala
 class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
   test("assert dataframes generated correctly") {
     val schema = StructType(List(StructField("name", StringType), StructField("age", IntegerType)))
