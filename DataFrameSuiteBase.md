@@ -1,4 +1,4 @@
-`DataFrameSuiteBase` enables you to check if two DataFrames are equal. It also provides an easy way to get `SparkContesxt` and `sqlContext`.
+`DataFrameSuiteBase` enables you to check if two DataFrames are equal. It also provides an easy way to get `SparkContext` and `sqlContext`.
 
 `SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
 
