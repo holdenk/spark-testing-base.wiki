@@ -1,7 +1,5 @@
 `StreamingSuiteBase` simulates the way spark streaming works. It sends the input as batches and apply given operation at every batch and compare the output with expected output. You can compare the output and expected output in the same order (by setting ordered flag to true), Or Compare them unordered (ordered flag = false).
 
-The simulation times out after 10 seconds. If you want to increase that duration you should override `maxWaitTimeMillis` value. See examples below.
-
 **Example(Unary operation):**
 ```Scala
 class SampleStreamingTest extends StreamingSuiteBase {
@@ -91,6 +89,8 @@ class SampleStreamingTest extends StreamingSuiteBase {
   }
 }
 ```
+
+The simulation times out after 10 seconds. If you want to increase that duration you should override `maxWaitTimeMillis` value.
 
 **Example(Longer timeout duration):**
 ```Scala
