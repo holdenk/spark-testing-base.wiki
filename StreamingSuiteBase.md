@@ -64,6 +64,24 @@ class SampleStreamingTest extends StreamingSuiteBase {
 }
 ```
 
+You can simulate the input batch as a List of values or as null to simulate empty batch.
+
+**Example(Empty Batch):**
+
+```Scala
+class SampleStreamingTest extends StreamingSuiteBase {
+
+  test("empty batch by using null") {
+    def nothing(stream1: DStream[Int]) = stream1.map(_ * 3)
+
+    val input1 = List(List(1), null, List(10))
+    val output = List(List(3), List(30))
+
+    testOperation(input1, nothing _, output, ordered = false)
+  }
+
+}
+```
 You can also compare the output and expected output with custom equality method, using implicit custom equality object.
 
 **Example(Custom Equality):**
