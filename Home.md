@@ -8,4 +8,5 @@ Welcome to the spark-testing-base wiki!
 * [StreamingSuiteBase](https://github.com/holdenk/spark-testing-base/wiki/StreamingSuiteBase): Applies given operation on given input stream and compare with expected output.
 * [StreamingActionBase](https://github.com/holdenk/spark-testing-base/wiki/StreamingActionBase): Tests actions that don't have output on input streams.
 * [RDDGenerator](https://github.com/holdenk/spark-testing-base/wiki/RDDGenerator): Generates arbitrary RDDs.
-* [DataFrameGenerator](https://github.com/holdenk/spark-testing-base/wiki/DataFrameGenerator): Generates arbitrary DataFrames
+* [DataFrameGenerator](https://github.com/holdenk/spark-testing-base/wiki/Dataset-Generator): Generates arbitrary Datasets
+* [DatasetGenerator](https://github.com/holdenk/spark-testing-base/wiki/DataFrameGenerator): Generates arbitrary DataFrames
