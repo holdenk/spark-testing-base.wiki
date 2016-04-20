@@ -1,12 +1,8 @@
-`DataFrameSuiteBase` enables you to check if two DataFrames are equal. It also provides an easy way to get `SparkContext` and `sqlContext`.
+`DataFrameSuiteBase` enables you to check if two DataFrames are equal. It also provides an easy way to get `SparkContext` and `sqlContext`. `SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case. 
 
-`SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
+For Java users the same functionality is supported by `JavaDataFrameSuiteBase`.
 
-There are two main methods:
-
-##### 1. `assertDataFrameEquals(expected: DataFrame, result: DataFrame)`
-
-Compares if two DataFrames are equal, checks the schema and then if that matches checks if the rows are equal.
+You can assert the DataFrames equality using method `assertDataFrameEquals`.
 
 **Example:**
 
@@ -27,9 +23,9 @@ class test extends DataFrameSuiteBase {
 }
 ```
 
-##### 2. `assertDataFrameApproximateEquals(expected: DataFrame, result: DataFrame, tol: Double)` 
+When `DataFrame`s contains doubles, we can compare them with acceptable tolerance for ex. (5 == 4.999).
 
-Compares if two DataFrames are equal, checks that the schemas are the same. When comparing inexact fields uses tol. `tol` is the max acceptable tolerance, should be less than 1.
+You can assert that the DataFrames approximately equal using method `assertDataFrameApproximateEquals` 
 
 **Example:**
 
