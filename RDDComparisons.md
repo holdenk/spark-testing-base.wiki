@@ -1,19 +1,22 @@
-This module enables you to compare two RDDs. It has two methods:
+This module enables you to compare two RDDs. You can compare the RDDs and get a sample of the mismatch between the two RDDs:
+- With order using method `compareWithOrder` (e.g. [1,2,3] != [3,2,1]). 
+- Without order using method `compare`. 
 
-##### `1. compareWithOrder(expected: RDD[T], result: RDD[T]): Option[(T, T)]`
+You can also just assert the RDDs equality:
+- With order using method `assertRDDEqualsWithOrder`.
+- Without order using method `assertRDDEquals`.
 
-Compare two RDDs. If they are equal returns `None`, otherwise returns `Some` with the first mismatch. Assumes we have the same partitioner.
-
-##### `2. compare(expected: RDD[T], result: RDD[T]): Option[(T, Int, Int)]`
-
-Compare two RDDs where we do not require the order to be equal. If they are equal returns `None`, otherwise returns `Some` with the first mismatch.
+For Java users, The same functionality is supported through `JavaRDDComparisons`.
 
 **Examples:**
 
 ```Scala
-val expectedRDD = ...
-val resultRDD = ...
+val expectedRDD = sc.parallelize(1, 2, 3)
+val resultRDD = sc.parallelize(3, 2, 1)
 
-assert(None === RDDComparisons.compare(expectedRDD, resultRDD))
-assert(None === RDDComparisons.compareWithOrder(expectedRDD, resultRDD))
+assert(None === RDDComparisons.compare(expectedRDD, resultRDD)) // succeed
+assert(None === RDDComparisons.compareWithOrder(expectedRDD, resultRDD)) // Fail
+
+RDDComparisons.assertRDDEquals(expectedRDD, resultRDD) // succeed
+RDDComparisons.assertRDDEqualsWithOrder(expectedRDD, resultRDD) // Fail
 ```
