@@ -1,4 +1,4 @@
-This module enables you to compare two RDDs. You can compare the RDDs and get a sample of the mismatch between the two RDDs:
+`RDDComparisons` enables you to compare two RDDs. You can compare the RDDs and get a sample of the mismatch between the two RDDs:
 - With order using method `compareWithOrder` (e.g. [1,2,3] != [3,2,1]). 
 - Without order using method `compare`. 
 
