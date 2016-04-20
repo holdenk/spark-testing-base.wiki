@@ -17,11 +17,11 @@ class test extends DataFrameSuiteBase {
     import sqlCtx.implicits._
 
     val input1 = sc.parallelize(List(1, 2, 3)).toDF
-    equalDataFrames(input1, input1) // equal
+    assertDataFrameEquals(input1, input1) // equal
 
     val input2 = sc.parallelize(List(4, 5, 6)).toDF
     intercept[org.scalatest.exceptions.TestFailedException] {
-        equalDataFrames(input1, input2) // not equal
+        assertDataFrameEquals(input1, input2) // not equal
     }
   }
 }
@@ -41,10 +41,10 @@ class test extends DataFrameSuiteBase {
 
     val input1 = sc.parallelize(List[(Int, Double)]((1, 1.1), (2, 2.2), (3, 3.3))).toDF
     val input2 = sc.parallelize(List[(Int, Double)]((1, 1.2), (2, 2.3), (3, 3.4))).toDF
-    approxEqualDataFrames(input1, input2, 0.11) // equal
+    assertDataFrameApproximateEquals(input1, input2, 0.11) // equal
 
     intercept[org.scalatest.exceptions.TestFailedException] {
-      approxEqualDataFrames(input1, input2, 0.05) // not equal
+      assertDataFrameApproximateEquals(input1, input2, 0.05) // not equal
     }
   }
 }
