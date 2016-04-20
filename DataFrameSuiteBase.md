@@ -4,7 +4,7 @@
 
 There are two main methods:
 
-##### 1. `equalDataFrames(expected: DataFrame, result: DataFrame)`
+##### 1. `assertDataFrameEquals(expected: DataFrame, result: DataFrame)`
 
 Compares if two DataFrames are equal, checks the schema and then if that matches checks if the rows are equal.
 
@@ -27,7 +27,7 @@ class test extends DataFrameSuiteBase {
 }
 ```
 
-##### 2. `approxEqualDataFrames(expected: DataFrame, result: DataFrame, tol: Double)` 
+##### 2. `assertDataFrameApproximateEquals(expected: DataFrame, result: DataFrame, tol: Double)` 
 
 Compares if two DataFrames are equal, checks that the schemas are the same. When comparing inexact fields uses tol. `tol` is the max acceptable tolerance, should be less than 1.
 
