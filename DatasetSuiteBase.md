@@ -4,7 +4,7 @@
 
 There are two main methods:
 
-##### 1. `equalDatasets[U](expected: Dataset[U], result: Dataset[U])`
+##### 1. `assertDatasetEquals[U](expected: Dataset[U], result: Dataset[U])`
 
 Check if two Datasets are equals, Datasets should have the same type. This method could be customized by overriding `equals` method for the given class type.
 
@@ -17,17 +17,17 @@ class test extends DatasetSuiteBase {
     import sqlCtx.implicits._
 
     val input1 = sc.parallelize(List(1, 2, 3)).toDS
-    equalDatasets(input1, input1) // equal
+    assertDatasetEquals(input1, input1) // equal
 
     val input2 = sc.parallelize(List(4, 5, 6)).toDS
     intercept[org.scalatest.exceptions.TestFailedException] {
-        equalDatasets(input1, input2) // not equal
+        assertDatasetEquals(input1, input2) // not equal
     }
   }
 }
 ```
 
-##### 2. `approxEqualDatasets[U](expected: Dataset[U], result: Dataset[U], tol: Double)` 
+##### 2. `assertDatasetApproximateEquals[U](expected: Dataset[U], result: Dataset[U], tol: Double)` 
 
 Compares if two Datasets are equal, Datasets should have the same type. `tol` is the max acceptable tolerance, should be less than 1.
 
@@ -41,10 +41,10 @@ class test extends DatasetSuiteBase {
 
     val input1 = sc.parallelize(List[(Int, Double)]((1, 1.1), (2, 2.2), (3, 3.3))).toDS
     val input2 = sc.parallelize(List[(Int, Double)]((1, 1.2), (2, 2.3), (3, 3.4))).toDS
-    approxEqualDatasets(input1, input2, 0.11) // equal
+    assertDatasetApproximateEquals(input1, input2, 0.11) // equal
 
     intercept[org.scalatest.exceptions.TestFailedException] {
-      approxEqualDatasets(input1, input2, 0.05) // not equal
+      assertDatasetApproximateEquals(input1, input2, 0.05) // not equal
     }
   }
 }
