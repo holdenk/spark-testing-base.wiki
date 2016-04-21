@@ -23,9 +23,7 @@ class test extends DataFrameSuiteBase {
 }
 ```
 
-When DataFrames contains doubles, we can compare them with acceptable tolerance for ex. `(5 == 4.999)`.
-
-You can assert that the DataFrames approximately equal using method `assertDataFrameApproximateEquals` 
+When DataFrames contains doubles, you can compare them with acceptable tolerance for ex. `(5 == 4.999)`. You can assert that the DataFrames approximately equal using method `assertDataFrameApproximateEquals` 
 
 **Example:**
 
