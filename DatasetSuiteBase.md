@@ -1,12 +1,8 @@
-`DatasetSuiteBase` enables you to check if two Datasets are equal. It also provides an easy way to get `SparkContesxt` and `sqlContext`. `DatasetSuiteBase` also extends `DataFrameSuiteBase` you can use it to check for DataFrame equality.
+`DatasetSuiteBase` enables you to check if two Datasets are equal. It also provides an easy way to get `SparkContesxt` and `sqlContext`. `DatasetSuiteBase` also extends `DataFrameSuiteBase` you can use it to check for DataFrame equality. `SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
 
-`SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
+For Java users the same functionality is supported by `JavaDatasetSuiteBase`.
 
-There are two main methods:
-
-##### 1. `assertDatasetEquals[U](expected: Dataset[U], result: Dataset[U])`
-
-Check if two Datasets are equals, Datasets should have the same type. This method could be customized by overriding `equals` method for the given class type.
+You can assert the Datasets equality using method `assertDatasetEquals`. This method could be customized by overriding `equals` method for the given class type.
 
 **Example:**
 
@@ -27,9 +23,7 @@ class test extends DatasetSuiteBase {
 }
 ```
 
-##### 2. `assertDatasetApproximateEquals[U](expected: Dataset[U], result: Dataset[U], tol: Double)` 
-
-Compares if two Datasets are equal, Datasets should have the same type. `tol` is the max acceptable tolerance, should be less than 1.
+When Datasets contains doubles, you can compare them with acceptable tolerance for ex. (5 == 4.999). You can assert that the Datasets approximately equal using method `assertDatasetApproximateEquals`.
 
 **Example:**
 
