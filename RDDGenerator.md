@@ -1,7 +1,7 @@
 `RDDGenerator` provides an easy way to generate arbitrary RDDs, to be able to check any property. 
 If you don't know scalacheck, I suggest you [read](https://github.com/rickynils/scalacheck/blob/master/doc/UserGuide.md) about it first; to understand the concepts of properties and generators.
 
-To Generate RDDs, use the following method `arbitraryRDD`, Which Generates an arbitrary RDD of the desired type. Just create a generator for your required RDD type or use generators that are supported by default.
+You can generate RDDs using method `arbitraryRDD`, Which generates arbitrary RDDs of the desired type. Just create a generator for your required RDD type or use generators that are supported by default.
 
 **Example: (Use supported generator)**
 
