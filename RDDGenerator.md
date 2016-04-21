@@ -1,13 +1,7 @@
 `RDDGenerator` provides an easy way to generate arbitrary RDDs, to be able to check any property. 
 If you don't know scalacheck, I suggest you [read](https://github.com/rickynils/scalacheck/blob/master/doc/UserGuide.md) about it first; to understand the concepts of properties and generators.
 
-To Generate RDDs, use the following method:
-
-`genRDD[T: ClassTag](sc: SparkContext, minPartitions: Int = 1)(getGenerator: => Gen[T]): Gen[RDD[T]]`
-
-Which Generates an RDD of the desired type. Attempt to try different number of partitions so as to catch problems with empty partitions, etc. `minPartitions` defaults to 1, but when generating data too large for a single machine choose a larger value. `getGenerator` used to create the generator. This function will be used to create the generator as many times as required.
-
-Just create a generator for your required RDD type or use generators that are supported by default.
+To Generate RDDs, use the following method `arbitraryRDD`, Which Generates an arbitrary RDD of the desired type. Just create a generator for your required RDD type or use generators that are supported by default.
 
 **Example: (Use supported generator)**
 
