@@ -21,4 +21,26 @@ class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
 }
 ```
 
+Some times you want to choose custom generators for specific columns. You can do this by using method `arbitraryDataFrameWithCustomFields` and providing the required generators.
 
+**Example:**
+```Scala
+class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
+
+  test("test multiple columns generators") {
+    val schema = StructType(List(StructField("name", StringType), StructField("age", IntegerType)))
+    val sqlContext = new SQLContext(sc)
+    val nameGenerator = new ColumnGenerator("name", Gen.oneOf("Holden", "Hanafy")) // name should be on of those
+    val ageGenerator = new ColumnGenerator("age", Gen.choose(10, 100))
+    val dataframeGen = DataframeGenerator.arbitraryDataFrameWithCustomFields(sqlContext, schema)(nameGenerator, ageGenerator)
+
+    val property =
+      forAll(dataframeGen.arbitrary) {
+        dataframe => dataframe.schema === schema &&
+          dataframe.filter("(name != 'Holden' AND name != 'Hanafy') OR (age > 100 OR age < 10)").count() == 0
+      }
+
+    check(property)
+  }
+}
+```
