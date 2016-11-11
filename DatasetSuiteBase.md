@@ -7,7 +7,7 @@ You can assert the Datasets equality using method `assertDatasetEquals`. This me
 **Example:**
 
 ```Scala
-class test extends DatasetSuiteBase {
+class test extends FunSuite with DatasetSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
     import sqlCtx.implicits._
@@ -28,7 +28,7 @@ When Datasets contains doubles, you can compare them with acceptable tolerance f
 **Example:**
 
 ```Scala
-class test extends DatasetSuiteBase {
+class test extends FunSuite with DatasetSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
     import sqlCtx.implicits._
