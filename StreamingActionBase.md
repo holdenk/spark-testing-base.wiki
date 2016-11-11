@@ -2,7 +2,7 @@
 
 **Example:**
 ```Scala
-class SampleStreamingActionTest extends StreamingActionBase {
+class SampleStreamingActionTest extends FunSuite with StreamingActionBase {
 
   test("a simple action") {
     val input = List(List("hi"), List("bye"))
