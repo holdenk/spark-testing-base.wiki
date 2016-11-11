@@ -2,7 +2,7 @@
 
 **Example(Unary operation):**
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
 
   test("really simple transformation") {
     val input = List(List("hi"), List("hi holden"), List("bye"))
@@ -20,7 +20,7 @@ class SampleStreamingTest extends StreamingSuiteBase {
 
 **Example(Binary Operation):**
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
 
   test("simple two stream streaming test") {
     val input = List(List("hi", "pandas"), List("hi holden"), List("bye"))
@@ -44,7 +44,7 @@ object SampleStreamingTest {
 
 **Example(Window Operation):**
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
 
   test("CountByWindow with windowDuration 3s and slideDuration=2s") {
     // There should be 2 windows :  {batch2, batch1},  {batch4, batch3, batch2}
@@ -69,7 +69,7 @@ You can simulate the input batch as a List of values or as null to simulate empt
 **Example(Empty Batch):**
 
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
 
   test("empty batch by using null") {
     def multiply(stream1: DStream[Int]) = stream1.map(_ * 3)
@@ -86,7 +86,7 @@ You can also compare the output and expected output with custom equality method,
 
 **Example(Custom Equality):**
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
   test("custom equality object (Integer)") {
     val input = List(List(-1), List(-2, 3, -4), List(5, -6))
     val expected = List(List(1), List(2, 3, 4), List(5, 6))
@@ -112,7 +112,7 @@ The simulation times out after 10 seconds. If you want to increase that duration
 
 **Example(Longer timeout duration):**
 ```Scala
-class SampleStreamingTest extends StreamingSuiteBase {
+class SampleStreamingTest extends FunSuite with StreamingSuiteBase {
   override def maxWaitTimeMillis: Int = 20000
 
   test("increase duration more than 10 seconds") {
