@@ -7,7 +7,7 @@ You can assert the DataFrames equality using method `assertDataFrameEquals`.
 **Example:**
 
 ```Scala
-class test extends DataFrameSuiteBase {
+class test extends FunSuite with DataFrameSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
     import sqlCtx.implicits._
@@ -28,7 +28,7 @@ When DataFrames contains doubles, you can compare them with acceptable tolerance
 **Example:**
 
 ```Scala
-class test extends DataFrameSuiteBase {
+class test extends FunSuite with DataFrameSuiteBase {
   test("simple test") {
     val sqlCtx = sqlContext
     import sqlCtx.implicits._
