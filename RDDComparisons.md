@@ -11,8 +11,8 @@ For Java users, The same functionality is supported through `JavaRDDComparisons`
 **Examples:**
 
 ```Scala
-val expectedRDD = sc.parallelize(1, 2, 3)
-val resultRDD = sc.parallelize(3, 2, 1)
+val expectedRDD = sc.parallelize(Seq(1, 2, 3))
+val resultRDD = sc.parallelize(Seq(3, 2, 1))
 
 assert(None === RDDComparisons.compare(expectedRDD, resultRDD)) // succeed
 assert(None === RDDComparisons.compareWithOrder(expectedRDD, resultRDD)) // Fail
