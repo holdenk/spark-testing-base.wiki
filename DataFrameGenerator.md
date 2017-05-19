@@ -57,8 +57,8 @@ class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
   test("test multiple columns generators") {
     val schema = StructType(List(StructField("name", StringType), StructField("age", IntegerType)))
     val sqlContext = new SQLContext(sc)
-    val nameGenerator = new ColumnGenerator("name", Gen.oneOf("Holden", "Hanafy")) // name should be on of those
-    val ageGenerator = new ColumnGenerator("age", Gen.choose(10, 100))
+    val nameGenerator = new Column("name", Gen.oneOf("Holden", "Hanafy")) // name should be on of those
+    val ageGenerator = new Column("age", Gen.choose(10, 100))
     val dataframeGen = DataframeGenerator.arbitraryDataFrameWithCustomFields(sqlContext, schema)(nameGenerator, ageGenerator)
 
     val property =
