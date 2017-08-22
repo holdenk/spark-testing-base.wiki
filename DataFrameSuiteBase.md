@@ -4,6 +4,10 @@ For Java users the same functionality is supported by `JavaDataFrameSuiteBase`.
 
 You can assert the DataFrames equality using method `assertDataFrameEquals`.
 
+**Additional Requirements**
+
+In early version of `spark-testing-base` the `spark-hive` dependency was marked as `provided`, so you may need to add the `spark-hive` package to your build if you are doing DataFrame tests (note that it can be included in just the test scope).
+
 **Example:**
 
 ```Scala
