@@ -1,4 +1,4 @@
-`DatasetSuiteBase` enables you to check if two Datasets are equal. It also provides an easy way to get `SparkContesxt` and `sqlContext`. `DatasetSuiteBase` also extends `DataFrameSuiteBase` you can use it to check for DataFrame equality. `SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
+`DatasetSuiteBase` enables you to check if two Datasets are equal. It also provides an easy way to get `SparkContext` and `sqlContext`. `DatasetSuiteBase` also extends `DataFrameSuiteBase` you can use it to check for DataFrame equality. `SparkContext` and `SqlContext` are initialized before all testcases, So you can access them inside any test case.
 
 For Java users the same functionality is supported by `JavaDatasetSuiteBase`.
 
