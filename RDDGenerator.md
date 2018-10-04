@@ -6,7 +6,7 @@ You can generate RDDs using method `arbitraryRDD`, Which generates arbitrary RDD
 **Example: (Use supported generator)**
 
 ```Scala
-class RDDsCheck extends FunSuite with with SharedSparkContext with Checkers {
+class RDDsCheck extends FunSuite with SharedSparkContext with Checkers {
   test("map should not change number of elements") {
     val property =
       forAll(RDDGenerator.genRDD[String](sc)(Arbitrary.arbitrary[String])) {
