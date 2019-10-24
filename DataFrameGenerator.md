@@ -72,3 +72,46 @@ class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
 }
 ```
 
+In other cases, you may want to supply custom generators for **nested** columns. You can do this by using method `arbitraryDataFrameWithCustomFields` and providing the required generators nested using `ColumnList`.
+
+**Example:**
+```Scala
+class DataFrameCheck extends FunSuite with SharedSparkContext with Checkers {
+
+  test("test multi-level column generators") {
+    val schema = StructType(List(
+      StructField("user", StructType(List(
+        StructField("name", StringType),
+        StructField("age", IntegerType),
+        StructField("address", StructType(List(
+          StructField("street", StringType),
+          StructField("zip_code", IntegerType)
+        )))
+      )))
+    ))
+    val sqlContext = new SQLContext(sc)
+    val userGenerator = new ColumnList("user", Seq(
+       // name should be on of Holden or Hanafy
+      new Column("name", Gen.oneOf("Holden", "Hanafy")),
+      new Column("age", Gen.choose(10, 100)),
+      new ColumnList("address", Seq(new Column("zip_code", Gen.choose(100, 200))))
+    ))
+    val dataframeGen =
+      DataframeGenerator.arbitraryDataFrameWithCustomFields(
+        sqlContext, schema)(userGenerator)
+
+    val sqlExpr = """
+                 |(user.name != 'Holden' AND user.name != 'Hanafy') OR
+                 |(user.age > 100 OR user.age < 10) OR
+                 |(user.address.zip_code > 200 OR user.address.zip_code < 100)""".
+      stripMargin
+    val property =
+      forAll(dataframeGen.arbitrary) {
+        dataframe => dataframe.schema === schema &&
+        dataframe.filter(sqlExpr).count() == 0
+      }
+
+    check(property)
+  }
+}
+```
