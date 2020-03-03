@@ -10,3 +10,4 @@ Welcome to the spark-testing-base wiki!
 * [RDDGenerator](https://github.com/holdenk/spark-testing-base/wiki/RDDGenerator): Generates arbitrary RDDs.
 * [DataFrameGenerator](https://github.com/holdenk/spark-testing-base/wiki/DataFrameGenerator): Generates arbitrary DataFrames.
 * [DatasetGenerator](https://github.com/holdenk/spark-testing-base/wiki/Dataset-Generator): Generates arbitrary Datasets.
+* [HDFSCluster](https://github.com/holdenk/spark-testing-base/wiki/HDFSCluster): Simulate working with HDFS in tests.
